@@ -14,11 +14,13 @@ class lights():
         self.key_exposure = 5.0
         self.key_color = (1, 0.9, 0.75)
         self.fill_exposure = 0.0
+        self.rim_exposure = 2.0
 
 
     def create(self):
         self.create_key_lgt()
         self.create_fill_lgt()
+        self.create_rim_lgt()
 
     def create_key_lgt(self):
         self.keylgt_node, self.keylgt_obj = mutils.createLocator("aiAreaLight", asLight=True)
@@ -28,13 +30,16 @@ class lights():
 
     def create_fill_lgt(self):
         self.filllgt_node, self.filllgt_obj = mutils.createLocator("aiSkyDomeLight", asLight=True)
-        cmds.setAttr(f"{self.keylgt_node}.aiExposure", self.fill_exposure)
+        cmds.setAttr(f"{self.filllgt_node}.aiExposure", self.fill_exposure)
+    # add photo file to connect to skydome, turn off visibility
 
+    def create_rim_lgt(self):
+        self.rimlgt_node, self.rimlgt_obj = mutils.createLocator("aiAreaLight", asLight=True)
+        cmds.xform(self.rimlgt_obj, translation=(0,(self.cylinder_height/2), -2), worldSpace=True)
+        cmds.xform(self.rimlgt_obj, rotation=(180, 0, 0), worldSpace=True)
 
-# create fill light
-# create skydome light
-# add photo file to connect to skydome, turn off visibility
-# get number (float) for light exposure
+        cmds.setAttr(f"{self.rimlgt_node}.aiExposure", self.rim_exposure)
+        cmds.setAttr(f"{self.rimlgt_node}.color", *self.key_color, type="double3")
 
 # create rim light
 # create in relation to a selected object's top location OPPOSITE of key light
