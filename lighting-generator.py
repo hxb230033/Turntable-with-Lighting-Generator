@@ -11,12 +11,14 @@ class lights():
 
     def __init__(self):
         self.cylinder_height = 2
-        self.key_exposure = 10.0
-        self.key_color = (0.5, 0.5, 0.5)
+        self.key_exposure = 5.0
+        self.key_color = (1, 0.9, 0.75)
+        self.fill_exposure = 0.0
 
 
     def create(self):
         self.create_key_lgt()
+        self.create_fill_lgt()
 
     def create_key_lgt(self):
         self.keylgt_node, self.keylgt_obj = mutils.createLocator("aiAreaLight", asLight=True)
@@ -24,10 +26,10 @@ class lights():
         cmds.setAttr(f"{self.keylgt_node}.aiExposure", self.key_exposure)
         cmds.setAttr(f"{self.keylgt_node}.color", *self.key_color, type="double3")
 
-    # create key light
-    # create in relation to a selected object's top location
-    # set light color attribute with 3 floats
-    # get number (float) for light exposure
+    def create_fill_lgt(self):
+        self.filllgt_node, self.filllgt_obj = mutils.createLocator("aiSkyDomeLight", asLight=True)
+        cmds.setAttr(f"{self.keylgt_node}.aiExposure", self.fill_exposure)
+
 
 # create fill light
 # create skydome light
