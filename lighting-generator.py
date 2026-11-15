@@ -32,10 +32,11 @@ class lights():
     def create_fill_lgt(self):
         self.filllgt_node, self.filllgt_obj = mutils.createLocator("aiSkyDomeLight", asLight=True)
         cmds.setAttr(f"{self.filllgt_node}.aiExposure", self.fill_exposure)
+        
         self.sky_file = cmds.shadingNode("file", asTexture=True, isColorManaged=True, name="sky")
         cmds.setAttr(f"{self.sky_file}.fileTextureName", self.skydome_photo, type="string")
         cmds.connectAttr(f"{self.sky_file}.outColor", f"{self.filllgt_node}.color", force=True)
-    # add photo file to connect to skydome, turn off visibility
+        cmds.setAttr(f"{self.filllgt_node}.camera", 0)
 
 
     def create_rim_lgt(self):
