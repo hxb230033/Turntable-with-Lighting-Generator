@@ -15,6 +15,7 @@ class lights():
         self.key_color = (1, 0.9, 0.75)
         self.fill_exposure = 0.0
         self.rim_exposure = 2.0
+        self.skydome_photo = "/Users/haileybrowning/Downloads/image1.jpeg"
 
 
     def create(self):
@@ -31,7 +32,11 @@ class lights():
     def create_fill_lgt(self):
         self.filllgt_node, self.filllgt_obj = mutils.createLocator("aiSkyDomeLight", asLight=True)
         cmds.setAttr(f"{self.filllgt_node}.aiExposure", self.fill_exposure)
+        self.sky_file = cmds.shadingNode("file", asTexture=True, isColorManaged=True, name="sky")
+        cmds.setAttr(f"{self.sky_file}.fileTextureName", self.skydome_photo, type="string")
+        cmds.connectAttr(f"{self.sky_file}.outColor", f"{self.filllgt_node}.color", force=True)
     # add photo file to connect to skydome, turn off visibility
+
 
     def create_rim_lgt(self):
         self.rimlgt_node, self.rimlgt_obj = mutils.createLocator("aiAreaLight", asLight=True)
@@ -40,11 +45,6 @@ class lights():
 
         cmds.setAttr(f"{self.rimlgt_node}.aiExposure", self.rim_exposure)
         cmds.setAttr(f"{self.rimlgt_node}.color", *self.key_color, type="double3")
-
-# create rim light
-# create in relation to a selected object's top location OPPOSITE of key light
-# set light color attribute with 3 floats
-# get number (float) for light exposure
 
 lgt = lights()
 lgt.create()
