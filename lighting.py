@@ -5,7 +5,6 @@ import mtoa.utils as mutils
 # get location of the top of selected maya object or group
 
 # create placeholder object to connect lights to height
-cylinder_obj = cmds.polyCylinder(name="cylinder", height=2, radius=1)
 
 HDRI = {
     "studio":"/Users/haileybrowning/Documents/maya/HDRI/monochromestudio.exr",
@@ -16,14 +15,11 @@ HDRI = {
 class Lights():
 
     def __init__(self):
-        self.cylinder_height = 2
         self.fill_exposure = 0.0
         self.photo = "studio"
 
     def create(self):
-        self.create_key_lgt()
         self.create_fill_lgt()
-        self.create_rim_lgt()
 
     def create_fill_lgt(self):
         self.filllgt_node, self.filllgt_obj = mutils.createLocator("aiSkyDomeLight", asLight=True)

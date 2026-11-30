@@ -10,9 +10,13 @@ from shiboken6 import wrapInstance
 
 import maya.OpenMayaUI as omui
 
-import lights
-importlib.reload(lights)
-from lights import Lights, HDRI
+import lighting
+importlib.reload(lighting)
+from lighting import Lights, HDRI
+
+import turntable
+importlib.reload(turntable)
+from turntable import Turntable
 
 
 def get_main_maya_win():
