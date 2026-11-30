@@ -5,6 +5,7 @@ from PySide6 import QtWidgets, QtCore
 from shiboken6 import wrapInstance
 
 import maya.OpenMayaUI as omui
+import maya.cmds as cmds
 
 import lighting
 importlib.reload(lighting)
@@ -66,7 +67,14 @@ class TurntableGUI(QtWidgets.QDialog):
     def create(self):
         generate = self.lighting_generator
         generate.photo = self.HDRI_cmbbox.currentText()
+        generate.fill_exposure = self.exposure_dspnbx.value()
         generate.create()
+    
+        selected = cmds.ls(selection=True)
+        if selected:
+            turntable = Turntable()
+            turntable.selection = selected[0]
+            turntable.animate_selection()
 
 gui = TurntableGUI()
 gui.show()

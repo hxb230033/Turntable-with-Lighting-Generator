@@ -17,8 +17,9 @@ class Turntable():
         cmds.setKeyframe(self.selection, attribute="rotateY", time=final_frame+1, value=359)
         cmds.keyTangent(self.selection, attribute="rotateY", inTangentType="linear", outTangentType="linear")
 
-selected = cmds.ls(selection=True)
-if selected:
-    turntable = Turntable()
-    turntable.selection = selected[0]
-    turntable.animate_selection()
+if __name__ == "__main__":
+    selected = cmds.ls(selection=True)
+    if selected:
+        turntable = Turntable()
+        turntable.selection = selected[0]
+        turntable.animate_selection()

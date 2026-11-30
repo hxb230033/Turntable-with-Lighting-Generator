@@ -28,5 +28,6 @@ class Lights():
         cmds.setAttr(f"{self.sky_file}.colorSpace", "Raw", type="string")
         cmds.setAttr(f"{self.filllgt_node}.camera", 0)
 
-lgt = Lights()
-lgt.create()
+if __name__ == "__main__":
+    lgt = Lights()
+    lgt.create()
