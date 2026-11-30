@@ -18,6 +18,10 @@ class Lights():
         self.create_fill_lgt()
 
     def create_fill_lgt(self):
+        for node in ("AiSkyDomeLight1", "sky"):
+            if cmds.objExists(node):
+                cmds.delete(node)
+        
         self.filllgt_node, self.filllgt_obj = mutils.createLocator("aiSkyDomeLight", asLight=True)
         cmds.setAttr(f"{self.filllgt_node}.aiExposure", self.fill_exposure)
         cmds.setAttr(f"{self.filllgt_node}.format", 2)
