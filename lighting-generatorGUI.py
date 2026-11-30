@@ -47,7 +47,7 @@ class TurntableGUI(QtWidgets.QDialog):
         self.main_lay.addLayout(self.form_lay)
 
         self.exposure_dspnbx = QtWidgets.QDoubleSpinBox()
-        self.exposure_dspnbx.setRange(0.0, 5.0)
+        self.exposure_dspnbx.setRange(0.0, 15.0)
         self.exposure_dspnbx.setSingleStep(0.25)
         self.exposure_dspnbx.setValue(self.lighting_generator.fill_exposure)
         self.form_lay.addRow("HDRI fill light exposure", self.exposure_dspnbx)
