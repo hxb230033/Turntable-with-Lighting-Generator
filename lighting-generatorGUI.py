@@ -28,6 +28,7 @@ class TurntableGUI(QtWidgets.QDialog):
     def __init__(self):
         super().__init__(parent=get_main_maya_win())
         self.lighting_generator = Lights()
+        self.turntable = Turntable()
         self.setWindowTitle("Lit Turntable")
         self.setWindowFlag(QtCore.Qt.WindowType.Tool)
         self.create_layout()
@@ -53,6 +54,15 @@ class TurntableGUI(QtWidgets.QDialog):
         self.exposure_dspnbx.setSingleStep(0.25)
         self.exposure_dspnbx.setValue(self.lighting_generator.fill_exposure)
         self.form_lay.addRow("HDRI fill light exposure", self.exposure_dspnbx)
+
+        self.frames_num_spnbx = QtWidgets.QSpinBox()
+        self.frames_num_spnbx.setRange(25, 500)
+        self.frames_num_spnbx.setValue(self.turntable.frame_total)
+        self.form_lay.addRow("number of frames", self.frames_num_spnbx)
+
+
+
+
 
 
     @QtCore.Slot()
