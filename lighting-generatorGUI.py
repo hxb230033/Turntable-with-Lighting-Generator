@@ -65,12 +65,12 @@ class TurntableGUI(QtWidgets.QDialog):
 
     @QtCore.Slot()
     def create(self):
+        selected = cmds.ls(selection=True)
         generate = self.lighting_generator
         generate.photo = self.HDRI_cmbbox.currentText()
         generate.fill_exposure = self.exposure_dspnbx.value()
         generate.create()
     
-        selected = cmds.ls(selection=True)
         if selected:
             turntable = Turntable()
             turntable.selection = selected[0]
