@@ -13,4 +13,6 @@ class Turntable():
         # center pivot of selection
         # animate selection to turn 360 degrees
         final_frame = self.frame_total - 1
+        cmds.setKeyframe(self.selection, attribute="rotateY", time=self.frame_start, value=0)
+        cmds.setKeyframe(self.selection, attribute="rotateY", time=final_frame, value=360)
 
