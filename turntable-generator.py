@@ -9,10 +9,17 @@ class Turntable():
         self.frame_start = 1
         self.frame_total = 120
 
-    def animate_selection():
+    def animate_selection(self):
         # center pivot of selection
         # animate selection to turn 360 degrees
         final_frame = self.frame_total - 1
+        cmds.playbackOptions(minTime=self.frame_start, maxTime=final_frame,
+            animationStartTime=self.frame_start, animationEndTime=final_frame)
         cmds.setKeyframe(self.selection, attribute="rotateY", time=self.frame_start, value=0)
-        cmds.setKeyframe(self.selection, attribute="rotateY", time=final_frame, value=360)
+        cmds.setKeyframe(self.selection, attribute="rotateY", time=final_frame+1, value=360)
 
+selected = cmds.ls(selection=True)
+if selected:
+    turntable = Turntable()
+    turntable.selection = selected[0]
+    turntable.animate_selection()
