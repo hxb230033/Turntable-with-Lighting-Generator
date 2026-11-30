@@ -1,11 +1,56 @@
 # create GUI for turntable lighting
 
-
-# create slider to select the exposure of the key light
-# create slider to select the hue of the light
-
-# create list of backplates to pick from for the skydome, turn off visibility
+# create list of HDRI files to pick from for the skydome, turn off visibility
 # create slider to adjust the exposure
+import importlib
 
-# create slider to select the exposure of the rim light
-# create slider to select the hue of the light
+
+from PySide6 import QtWidgets, QtCore
+from shiboken6 import wrapInstance
+
+import maya.OpenMayaUI as omui
+
+import lights
+importlib.reload(lights)
+from lights import Lights, HDRI
+
+
+def get_main_maya_win():
+    main_win = omui.MQtUtil.mainWindow()
+    return wrapInstance(int(main_win), QtWidgets.QWidget)
+
+
+class TurntableGUI(QtWidgets.QDialog):
+
+    def __init__(self):
+        super().__init__(parent=get_main_maya_win())
+        self.lighting_generator = Lights()
+        self.setWindowTitle("Lit Turntable")
+        self.setWindowFlag(QtCore.Qt.WindowType.Tool)
+        self.create_layout()
+        self.create_connections()
+
+    def create_layout(self):
+        self.main_lay = QtWidgets.QVBoxLayout()
+        self._form_ui()
+        self.create_btn = QtWidgets.QPushButton("Create")
+        self.main_lay.addWidget(self.create_btn)
+        self.setLayout(self.main_lay)
+
+    def _form_ui(self):
+        self.form_lay = QtWidgets.QFormLayout()
+
+        self.HDRI_cmbbox = QtWidgets.QComboBox()
+        self.HDRI_cmbbox.addItems([f for f in HDRI])
+        self.HDRI_cmbbox.setCurrentText(self.lighting_generator.photo)
+        self.form_lay.addRow("HDRI", self.HDRI_cmbbox)
+        self.main_lay.addLayout(self.form_lay)
+
+    @QtCore.Slot()
+    def create(self):
+        generate = self.lighting_generator
+        generate.photo = self.HDRI_cmbbox.currentText()
+        generate.create()
+
+gui = TurntableGUI()
+gui.show()

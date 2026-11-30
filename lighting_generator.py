@@ -13,16 +13,12 @@ HDRI = {
     "day": "/Users/haileybrowning/Documents/maya/HDRI/dayfield.exr",
 }
 
-class lights():
+class Lights():
 
     def __init__(self):
         self.cylinder_height = 2
-        self.key_exposure = 5.0
-        self.key_color = (1, 0.9, 0.75)
         self.fill_exposure = 0.0
-        self.rim_exposure = 2.0
         self.photo = "studio"
-
 
     def create(self):
         self.create_key_lgt()
@@ -40,5 +36,5 @@ class lights():
         cmds.setAttr(f"{self.sky_file}.colorSpace", "Raw", type="string")
         cmds.setAttr(f"{self.filllgt_node}.camera", 0)
 
-lgt = lights()
+lgt = Lights()
 lgt.create()
