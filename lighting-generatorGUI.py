@@ -23,7 +23,6 @@ def get_main_maya_win():
     main_win = omui.MQtUtil.mainWindow()
     return wrapInstance(int(main_win), QtWidgets.QWidget)
 
-
 class TurntableGUI(QtWidgets.QDialog):
 
     def __init__(self):
@@ -32,8 +31,7 @@ class TurntableGUI(QtWidgets.QDialog):
         self.setWindowTitle("Lit Turntable")
         self.setWindowFlag(QtCore.Qt.WindowType.Tool)
         self.create_layout()
-        self.create_connections()
-
+    
     def create_layout(self):
         self.main_lay = QtWidgets.QVBoxLayout()
         self._form_ui()
@@ -47,8 +45,15 @@ class TurntableGUI(QtWidgets.QDialog):
         self.HDRI_cmbbox = QtWidgets.QComboBox()
         self.HDRI_cmbbox.addItems([f for f in HDRI])
         self.HDRI_cmbbox.setCurrentText(self.lighting_generator.photo)
-        self.form_lay.addRow("HDRI", self.HDRI_cmbbox)
+        self.form_lay.addRow("Select HDRI", self.HDRI_cmbbox)
         self.main_lay.addLayout(self.form_lay)
+
+        self.exposure_dspnbx = QtWidgets.QDoubleSpinBox()
+        self.exposure_dspnbx.setRange(0.0, 5.0)
+        self.exposure_dspnbx.setSingleStep(0.25)
+        self.exposure_dspnbx.setValue(self.lighting_generator.fill_exposure)
+        self.form_lay.addRow("HDRI fill light exposure", self.exposure_dspnbx)
+
 
     @QtCore.Slot()
     def create(self):

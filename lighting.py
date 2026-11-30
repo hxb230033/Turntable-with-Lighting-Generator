@@ -1,10 +1,6 @@
 import maya.cmds as cmds
 import mtoa.utils as mutils
 
-# create three lights in relation to an object at the origin
-# get location of the top of selected maya object or group
-
-# create placeholder object to connect lights to height
 
 HDRI = {
     "studio":"/Users/haileybrowning/Documents/maya/HDRI/monochromestudio.exr",
@@ -15,7 +11,7 @@ HDRI = {
 class Lights():
 
     def __init__(self):
-        self.fill_exposure = 0.0
+        self.fill_exposure = 2.0
         self.photo = "studio"
 
     def create(self):
