@@ -1,7 +1,3 @@
-# create GUI for turntable lighting
-
-# create list of HDRI files to pick from for the skydome, turn off visibility
-# create slider to adjust the exposure
 import importlib
 
 
@@ -32,6 +28,7 @@ class TurntableGUI(QtWidgets.QDialog):
         self.setWindowTitle("Lit Turntable")
         self.setWindowFlag(QtCore.Qt.WindowType.Tool)
         self.create_layout()
+        self.create_connections()
     
     def create_layout(self):
         self.main_lay = QtWidgets.QVBoxLayout()
@@ -61,8 +58,8 @@ class TurntableGUI(QtWidgets.QDialog):
         self.form_lay.addRow("number of frames", self.frames_num_spnbx)
 
 
-
-
+    def create_connections(self):
+        self.create_btn.clicked.connect(self.create)
 
 
     @QtCore.Slot()
