@@ -7,7 +7,7 @@ class Turntable():
         # save a selected object or group to be rotated
         self.selection = None
         self.frame_start = 1
-        self.frame_total = 120
+        self.frame_total = 360
 
     def animate_selection(self):
         # center pivot of selection
@@ -16,7 +16,8 @@ class Turntable():
         cmds.playbackOptions(minTime=self.frame_start, maxTime=final_frame,
             animationStartTime=self.frame_start, animationEndTime=final_frame)
         cmds.setKeyframe(self.selection, attribute="rotateY", time=self.frame_start, value=0)
-        cmds.setKeyframe(self.selection, attribute="rotateY", time=final_frame+1, value=360)
+        cmds.setKeyframe(self.selection, attribute="rotateY", time=final_frame+1, value=359)
+        cmds.keyTangent(self.selection, attribute="rotateY", inTangentType="linear", outTangentType="linear")
 
 selected = cmds.ls(selection=True)
 if selected:
