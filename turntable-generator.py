@@ -4,14 +4,12 @@ import maya.cmds as cmds
 class Turntable():
 
     def __init__(self):
-        # save a selected object or group to be rotated
         self.selection = None
         self.frame_start = 1
         self.frame_total = 360
 
     def animate_selection(self):
-        # center pivot of selection
-        # animate selection to turn 360 degrees
+        cmds.xform(self.selection, pivots=[0,0,0], worldSpace=True)
         final_frame = self.frame_total - 1
         cmds.playbackOptions(minTime=self.frame_start, maxTime=final_frame,
             animationStartTime=self.frame_start, animationEndTime=final_frame)
